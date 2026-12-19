@@ -12,8 +12,6 @@
 <a href="https://github.com/muhammad-fiaz/seekr/actions/workflows/ci.yml"><img src="https://github.com/muhammad-fiaz/seekr/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
 <img src="https://img.shields.io/badge/platforms-linux%20%7C%20windows%20%7C%20macos-blue" alt="Supported Platforms">
 <a href="https://github.com/muhammad-fiaz/seekr/releases/latest"><img src="https://img.shields.io/github/v/release/muhammad-fiaz/seekr?label=Latest%20Release&style=flat-square" alt="Latest Release"></a>
-<a href="https://pay.muhammadfiaz.com"><img src="https://img.shields.io/badge/Sponsor-pay.muhammadfiaz.com-ff69b4?style=flat&logo=heart" alt="Sponsor"></a>
-<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/Sponsor-💖-pink?style=social&logo=github" alt="GitHub Sponsors"></a>
 <a href="https://hits.sh/muhammad-fiaz/seekr/"><img src="https://hits.sh/muhammad-fiaz/seekr.svg?label=Visitors&extraCount=0&color=green" alt="Repo Visitors"></a>
 
 <p><em>A fast, local-first, privacy-focused file search engine and command-line utility written in Rust.</em></p>
@@ -21,6 +19,7 @@
 <b><a href="https://muhammad-fiaz.github.io/seekr/">Documentation</a> |
 <a href="https://muhammad-fiaz.github.io/seekr/api">API Reference</a> |
 <a href="CONTRIBUTING.md">Contributing</a></b>
+<a href="https://github.com/sponsors/muhammad-fiaz"><img src="https://img.shields.io/badge/GitHub%20Sponsors-Sponsor-181717?logo=github" alt="GitHub Sponsors"></a>
 
 </div>
 
@@ -36,17 +35,17 @@ A Rust-powered, cross-platform file search engine designed with a clean, modular
 - [Prerequisites & Supported Platforms](#prerequisites--supported-platforms)
 - [Features of Seekr](#features-of-seekr)
 - [Installation](#installation)
-  - [Install via Cargo](#install-via-cargo-recommended-cli-installation)
-  - [Build from Source](#build-from-source)
+ - [Install via Cargo](#install-via-cargo-recommended-cli-installation)
+ - [Build from Source](#build-from-source)
 - [Library Usage](#library-usage)
 - [CLI Usage](#cli-usage)
-  - [Indexing Files](#indexing-files)
-  - [Searching Files](#searching-files)
-  - [Content Search (Grep)](#content-search-grep)
-  - [ML & Semantic Search](#ml--semantic-search)
-  - [Search History & Saved Searches](#search-history--saved-searches)
-  - [Watching Directories](#watching-directories)
-  - [File Operations](#file-operations)
+ - [Indexing Files](#indexing-files)
+ - [Searching Files](#searching-files)
+ - [Content Search (Grep)](#content-search-grep)
+ - [ML & Semantic Search](#ml--semantic-search)
+ - [Search History & Saved Searches](#search-history--saved-searches)
+ - [Watching Directories](#watching-directories)
+ - [File Operations](#file-operations)
 - [Configuration](#configuration)
 - [Benchmarks](#benchmarks)
 - [Architecture](#architecture)
@@ -106,9 +105,9 @@ A Rust-powered, cross-platform file search engine designed with a clean, modular
 Before installing Seekr, ensure you have:
 
 - **Rust**: v1.85.0+ (Rust 2024 Edition). Install via [rustup](https://rustup.rs/):
-  ```bash
-  curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
-  ```
+ ```bash
+ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+ ```
 - **Cargo**: Comes bundled with Rust. Verify with `cargo --version`.
 - **Git**: Required for cloning the repository. Install from [git-scm.com](https://git-scm.com/).
 
@@ -152,41 +151,41 @@ use seekr::types::SearchQuery;
 use std::path::Path;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    // 1. Initialize the application
-    let app = SeekrApp::default_config()?;
+ // 1. Initialize the application
+ let app = SeekrApp::default_config()?;
 
-    // 2. Index the current directory
-    let stats = app.index(Path::new("."))?;
-    println!("Indexed {} files, {} directories", stats.total_files, stats.total_dirs);
+ // 2. Index the current directory
+ let stats = app.index(Path::new("."))?;
+ println!("Indexed {} files, {} directories", stats.total_files, stats.total_dirs);
 
-    // 3. Search for files
-    let query = SearchQuery {
-        pattern: "main.rs".into(),
-        ..SearchQuery::default()
-    };
-    let results = app.search(&query)?;
+ // 3. Search for files
+ let query = SearchQuery {
+ pattern: "main.rs".into(),
+ ..SearchQuery::default()
+ };
+ let results = app.search(&query)?;
 
-    for result in &results {
-        println!("{} (score: {:.0})", result.entry.path.display(), result.score);
-    }
+ for result in &results {
+ println!("{} (score: {:.0})", result.entry.path.display(), result.score);
+ }
 
-    // 4. Content search (grep-like)
-    let content_results = app.content_search("fn main", &Default::default())?;
+ // 4. Content search (grep-like)
+ let content_results = app.content_search("fn main", &Default::default())?;
 
-    // 5. ML-based search
-    let ml_results = app.ml_search(&query)?;
+ // 5. ML-based search
+ let ml_results = app.ml_search(&query)?;
 
-    // 6. Semantic search
-    let semantic_results = app.semantic_search(&query)?;
+ // 6. Semantic search
+ let semantic_results = app.semantic_search(&query)?;
 
-    // 7. Search history
-    app.record_search("main.rs", false, false, false, results.len())?;
-    let history = app.get_history(10)?;
+ // 7. Search history
+ app.record_search("main.rs", false, false, false, results.len())?;
+ let history = app.get_history(10)?;
 
-    // 8. Saved searches
-    app.save_search("my-search", Some("Find main files"), &query, &["rust".into()])?;
+ // 8. Saved searches
+ app.save_search("my-search", Some("Find main files"), &query, &["rust".into()])?;
 
-    Ok(())
+ Ok(())
 }
 ```
 
@@ -506,3 +505,7 @@ cargo run --example ranking_demo          # Custom ranking algorithms
 ## License
 
 This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+
+## Support
+
+If this project helps you, support its development through [GitHub Sponsors](https://github.com/sponsors/muhammad-fiaz).
